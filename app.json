@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "name": "Nemo - Money Made Simple",
+    "slug": "nemo-ai-mobile",
+    "scheme": "nemo",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {"backgroundColor": "#F6FAF8", "image": "./assets/splash-icon.png", "resizeMode": "contain"},
+    "ios": {"supportsTablet": true, "bundleIdentifier": "com.nemo.finance.hackathon"},
+    "android": {"package": "com.nemo.finance.hackathon", "edgeToEdgeEnabled": true, "adaptiveIcon": {"backgroundColor": "#E6F7F1", "foregroundImage": "./assets/android-icon-foreground.png"}},
+    "plugins": ["expo-secure-store","expo-document-picker"]
+  }
+}

@@ -1,0 +1,2 @@
+export const C={bg:'#F7F8FC',ink:'#182438',muted:'#8290A2',navy:'#182843',teal:'#00AA96',mint:'#D9F7EE',purple:'#7967E9',border:'#E9EDF3',white:'#FFFFFF',red:'#E66B76',orange:'#EEA253',card:'#FFFFFF',deep:'#13283E'};
+export const categoryIcons:Record<string,string>={Food:'restaurant-outline',Groceries:'basket-outline',Transport:'car-outline',Shopping:'bag-handle-outline',Housing:'home-outline',Bills:'flash-outline',Health:'medkit-outline',Entertainment:'film-outline',Salary:'wallet-outline',Subscriptions:'repeat-outline',Other:'ellipsis-horizontal-outline'};
