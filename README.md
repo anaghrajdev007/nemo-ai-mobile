@@ -31,37 +31,36 @@ npx expo start -c
 
 In Android Studio, start an Android emulator (Device Manager), then press `a` in the Expo terminal. Alternatively run `npx expo run:android` (this generates the native Android project on demand).
 
-### Produce an APK locally on your Mac (no EAS/cloud required)
+### Produce a standalone APK locally on your Mac (no Metro needed)
+
+**Important:** `assembleDebug` makes a development APK that expects the Metro bundler. Do **not** share that APK as a standalone hackathon submission: it displays `Unable to load script` when Metro is unreachable.
+
+Build the **release** variant instead; Gradle embeds the production JavaScript bundle in the APK:
 
 ```bash
-# Inside the Nemo mobile repository
+# At repository root
 npm ci
 npx expo prebuild --platform android
 cd android
 chmod +x gradlew
-./gradlew assembleDebug
+./gradlew clean assembleRelease
 ```
 
-APK output:
+Expected output:
 
 ```text
-android/app/build/outputs/apk/debug/app-debug.apk
+android/app/build/outputs/apk/release/app-release.apk
 ```
 
-This **debug APK** is installable on Android phones; for production/public distribution, generate and securely sign a release APK or app bundle. For a signed release follow the React Native/Android signing documentation. A debug APK is sufficient to demonstrate an assignment, but it should be tested on a physical phone.
-
-If Java is missing, install **JDK 17** and set `JAVA_HOME`. Android Studio → SDK Manager must have SDK Platform + Build Tools + Platform Tools installed. Android Gradle plugin may need a newer JDK based on installed tooling; follow the Gradle error if so.
-
-Mac setup:
+Confirm the JavaScript bundle was actually packaged:
 
 ```bash
-export ANDROID_HOME="$HOME/Library/Android/sdk"
-export PATH="$PATH:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools"
-java -version
-adb devices
+unzip -l app/build/outputs/apk/release/app-release.apk | grep -E 'index.android.bundle|assets/index.android.bundle'
 ```
 
-Set `EXPO_PUBLIC_API_URL` in `.env` to a backend HTTPS URL. For your Render service it already defaults to the deployed API, so no tunnel needed. Changes to `.env` need a fresh Expo bundle/Gradle build.
+A release APK must also be **signed** to install. Expo's prebuild/React Native templates may sign release with the **debug keystore by default**; this is acceptable for temporary local testing only, not a distributed production application. If your release task outputs an unsigned APK, configure signing in Android Studio or generate a signed APK using Build → Generate Signed Bundle / APK. Keep keystore files and passwords out of Git. After signing, install the signed release APK on your phone, completely close Metro, and test login + dashboard.
+
+For development **only**, `./gradlew assembleDebug` requires Metro running on your Mac (`npx expo start --dev-client`) and a reachable Wi-Fi network or `adb reverse tcp:8081 tcp:8081` over USB. Prefer `assembleRelease` for offline app demonstration.
 
 ### Optional cloud APK (EAS)
 
